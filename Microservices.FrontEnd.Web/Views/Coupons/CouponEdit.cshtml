@@ -1,0 +1,21 @@
+﻿@model Microservices.FrontEnd.Web.Models.CouponDto.CouponDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="Coupons" asp-action="CouponUpdate">
+    <legend>Editar Cupon</legend>
+    <div class="row">
+        <input type="hidden" asp-for="Id" />
+        <label for="CouponCode">Codigo de Cupon</label>
+        <input asp-for="CouponCode" />
+        <label for="Discount">Descueto del cupon</label>
+        <input asp-for="DiscountAmount" type="number" step="1" min="0" />
+        <label for="Minimum">Valor de compra minima</label>
+        <input asp-for="MinimunAmount" type="number" step="1" min="0" />
+        <div class="col-5 offset-2">
+            <a asp-action="CouponIndex" class="btn-primary btn form-control ">Regresar</a>
+        </div>
+        <div class="col-5 offset-2">
+        <input type="submit" value="Actualizar Valores" class="btn btn-success form-control" />
+        </div>
+    </div>
+</form>

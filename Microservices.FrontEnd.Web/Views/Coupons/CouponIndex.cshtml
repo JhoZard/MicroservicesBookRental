@@ -1,0 +1,83 @@
+﻿@using Microservices.FrontEnd.Web.Models.CouponDto
+@model IEnumerable<CouponDto>
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-primary ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="text-white">Lista de cupones</h1>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row pb-3">
+            <div class="col-6">
+            </div>
+            <div class="col-6 text-end">
+                <a asp-action="CouponCreate" class="btn btn-outline-primary" asp-action="CouponCreate"><i class="bi bi-plus-square"></i> Crear un nuevo Cupo</a>
+
+            </div>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        Codigo de Cupon
+                    </th>
+                    <th>
+                        Descuento
+                    </th>
+                    <th>
+                        Valor minimo de compra
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="@(item.IsDeleted? "bg-danger" : "")"> @item.CouponCode</td>
+                        <td> @((item.DiscountAmount).ToString("c"))</td>
+                        <td> @((item.MinimunAmount).ToString("c"))</td>
+                        <td>
+                            <a asp-action="CouponEdit" asp-route-couponId="@item.Id" class="btn btn-primary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-@item.Id">
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="deleteModal-@item.Id" tabindex="-1" aria-labelledby="modalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content text-dark">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalLabel-@item.Id">Eliminar Cupón</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body text-start">
+                                            ¿Estás seguro de que deseas eliminar el cupón <strong>@item.CouponCode</strong>?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+                                            <form asp-action="CouponDelete" method="post">
+                                                <input type="hidden" name="couponId" value="@item.Id" />
+                                                <button type="submit" class="btn btn-danger">Confirmar y Eliminar</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,28 @@
+﻿@model Microservices.FrontEnd.Web.Models.ProductDto.ProductDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="Products" asp-action="ProductUpdate">
+    <legend>Añadir Libro</legend>
+    <div class="row">
+        <input type="hidden" asp-for="Id"/>
+        <label for="CouponCode">Nombre del libro</label>
+        <input asp-for="Name" />
+        <label for="Author">Nombre del Autor</label>
+        <input asp-for="Author" />
+        <label for="Price">Valor de Compra</label>
+        <input asp-for="Price" />
+        <label for="Description">Descripcion</label>
+        <input asp-for="Description" />
+        <label for="Category">Categoria del libro</label>
+        <input asp-for="Category" />
+        <label for="Stock">Ingrese cantidad en Stock</label>
+        <input asp-for="Stock" type="number" step="1" min="0" />
+        <div class="col-5 offset-2">
+            <a asp-action="ProductIndex" class="btn-primary btn form-control ">Regresar</a>
+        </div>
+        <div class="col-5 offset-2">
+            <input type="submit" value="Actualizar datos" class="btn btn-success form-control" />
+        </div>
+    </div>
+
+</form>

@@ -1,0 +1,81 @@
+﻿@using Microservices.FrontEnd.Web.Models.ProductDto
+@model IEnumerable<ProductDto>
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-primary ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="text-white">Lista de cupones</h1>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row pb-3">
+            <div class="col-6">
+            </div>
+            <div class="col-6 text-end">
+                <a asp-action="ProductCreate" class="btn btn-outline-primary" asp-action="ProductCreate"><i class="bi bi-plus-square"></i>Aregar Libro</a>
+
+            </div>
+        </div>
+        
+        <div class="card-container row">
+        @foreach (var item in Model)
+        {
+            <div class="col-sm-3">
+                <div class="card p-3" style="width: 18rem;min-height:26.8rem">
+                        <img src="https://uxwing.com/wp-content/themes/uxwing/download/education-school/open-book-hand-pointing-icon.png" class="card-img-top" style="max-height:auto; width:10rem; align-self:center" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-subtitle">@(item.Author)</p>
+                        <p class="card-text" style="max-height:6rem; min-height:6rem; overflow-y:auto">@(item.Description)</p>
+                        <a asp-action="ProductEdit" asp-route-productId="@item.Id" class="btn btn-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-@item.Id">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                            <a asp-action="ProductEdit" asp-route-productId="@item.Id" class="btn btn-success">
+                                <i class="bi bi-bookmark"></i> Rentar
+                            </a>
+
+
+                        <!-- Modal -->
+                        <div class="modal fade" id="deleteModal-@item.Id" tabindex="-1" aria-labelledby="modalLabel-@item.Id" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content text-dark">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="modalLabel-@item.Id">Eliminar Libro</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-start">
+                                        ¿Estás seguro de que deseas eliminar el libro <strong>@item.Name</strong>?
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+                                        <form asp-action="ProductDelete" method="post">
+                                            <input type="hidden" name="productId" value="@item.Id" />
+                                            <button type="submit" class="btn btn-danger">Confirmar y Eliminar</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-footer text-muted" style="text-align:center">
+
+                        Stock: @(item.Stock)
+
+                    </div>
+                </div>
+
+            </div>
+        }
+        </div>
+
+
+    </div>
+
+</div>

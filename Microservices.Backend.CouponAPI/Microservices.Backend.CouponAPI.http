@@ -1,0 +1,6 @@
+@Microservices.Backend.CouponAPI_HostAddress = http://localhost:5247
+
+GET {{Microservices.Backend.CouponAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

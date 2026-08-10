@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/BackEnd/">
+    <Project Path="Microservices.Backend,AuthAPI/Microservices.Backend.AuthAPI.csproj" Id="32183cf5-9c11-4ef4-b1a6-52999dc8ca13" />
+    <Project Path="Microservices.Backend.CouponAPI/Microservices.Backend.CouponAPI.csproj" />
+    <Project Path="Microservices.Backend.ProductAPI/Microservices.Backend.ProductAPI.csproj" Id="9285773b-9b00-4398-9b58-8c3cb9ab89b2" />
+  </Folder>
+  <Folder Name="/FrontEnd/">
+    <Project Path="Microservices.FrontEnd.Web/Microservices.FrontEnd.Web.csproj" Id="b9b5505a-3ead-44d4-b357-f2484b30734c" />
+  </Folder>
+  <Folder Name="/Gateway/" />
+  <Folder Name="/Integration/" />
+</Solution>
